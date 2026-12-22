@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI ToolVerse — Discover the Best AI Tools for Everything</title>
+    <meta
+      name="description"
+      content="AI ToolVerse is a free, open AI tools directory. Search, filter, compare, and bookmark 60+ curated AI tools for chatbots, writing, coding, image, video, research, and productivity — no login required."
+    />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#09090b" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="AI ToolVerse" />
+    <meta property="og:title" content="AI ToolVerse — Discover the Best AI Tools for Everything" />
+    <meta
+      property="og:description"
+      content="Explore 60+ real AI tools across 12 categories. Search, filter by pricing, and bookmark favorites directly in your browser. Free forever, no account needed."
+    />
+    <meta property="og:image" content="/og-image.svg" />
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="AI ToolVerse — Discover the Best AI Tools for Everything" />
+    <meta
+      name="twitter:description"
+      content="Explore 60+ curated AI tools across 12 categories. Free forever, no login required."
+    />
+    <meta name="twitter:image" content="/og-image.svg" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Apply stored theme before paint to prevent flash -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('ai-toolverse-theme');
+          var root = document.documentElement;
+          if (saved === 'light') {
+            root.classList.remove('dark');
+            root.setAttribute('data-theme', 'light');
+          } else {
+            root.classList.add('dark');
+            root.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {
+          document.documentElement.classList.add('dark');
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

@@ -1,0 +1,294 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  /* Fonts from Google Stitch design system */
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Brand & Semantic Colors */
+  --color-accent: #7c6cf8;
+  --color-accent-hover: #6d5cfa;
+  --color-accent-text: #8d7fff;
+  --color-free: #10b981;
+  --color-freemium: #6366f1;
+  --color-paid: #f59e0b;
+
+  /* Light Palette */
+  --color-light-canvas: #f8f9fb;
+  --color-light-surface: #ffffff;
+  --color-light-surface-elevated: #f1f3f7;
+  --color-light-primary: #4f46e5;
+  --color-light-outline: #e2e8f0;
+  --color-light-outline-strong: #cbd5e1;
+
+  /* Dark Palette */
+  --color-dark-canvas: #09090d;
+  --color-dark-surface: #111117;
+  --color-dark-surface-elevated: #171720;
+  --color-dark-primary: #5946d3;
+  --color-dark-outline: #262632;
+  --color-dark-outline-strong: #363646;
+}
+
+:root {
+  color-scheme: light;
+  --bg-page: #f8f9fb;
+  --bg-surface: #ffffff;
+  --bg-surface-elevated: #f1f3f7;
+  --bg-surface-hover: #f4f6fa;
+  --border-subtle: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --text-primary: #0f1115;
+  --text-secondary: #475061;
+  --text-muted: #64748b;
+  --btn-primary: #4f46e5;
+  --btn-primary-hover: #6d5cfa;
+  --accent-primary: #7c6cf8;
+  --accent-text: #4f46e5;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-page: #09090d;
+  --bg-surface: #111117;
+  --bg-surface-elevated: #171720;
+  --bg-surface-hover: #1b1b26;
+  --border-subtle: #262632;
+  --border-strong: #363646;
+  --text-primary: #f4f4f7;
+  --text-secondary: #a1a1b0;
+  --text-muted: #787889;
+  --btn-primary: #5946d3;
+  --btn-primary-hover: #6d5cfa;
+  --accent-primary: #7c6cf8;
+  --accent-text: #8d7fff;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-page);
+    color: var(--text-primary);
+    overflow-x: clip;
+    transition: background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+      color 180ms cubic-bezier(0.2, 0, 0, 1);
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    letter-spacing: -0.025em;
+  }
+
+  button,
+  a,
+  select,
+  input {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent-primary);
+    outline-offset: 2px;
+  }
+}
+
+/* Stitch Hero Ambient Radial Wash */
+.hero-ambient {
+  background-image: radial-gradient(
+    ellipse 75% 50% at 50% 0%,
+    rgba(109, 92, 250, 0.15),
+    transparent 70%
+  );
+}
+
+html:not(.dark) .hero-ambient {
+  background-image: radial-gradient(
+    ellipse 75% 50% at 50% 0%,
+    rgba(79, 70, 229, 0.08),
+    transparent 70%
+  );
+}
+
+/* Stitch Surface System (Crisp solid hairlines, zero neon glow) */
+.surface-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  transition: border-color 180ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+    transform 120ms ease-out;
+}
+
+.surface-card:hover {
+  border-color: var(--border-strong);
+}
+
+.surface-elevated {
+  background-color: var(--bg-surface-elevated);
+  border: 1px solid var(--border-subtle);
+}
+
+.btn-primary {
+  background-color: var(--btn-primary);
+  color: #ffffff;
+  transition: background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+    transform 120ms ease-out;
+}
+
+.btn-primary:hover {
+  background-color: var(--btn-primary-hover);
+}
+
+.btn-primary:active {
+  transform: scale(0.98);
+}
+
+.btn-secondary {
+  background-color: var(--bg-surface-elevated);
+  color: var(--text-primary);
+  border: 1px solid var(--border-strong);
+  transition: border-color 180ms cubic-bezier(0.2, 0, 0, 1),
+    background-color 180ms cubic-bezier(0.2, 0, 0, 1),
+    transform 120ms ease-out;
+}
+
+.btn-secondary:hover {
+  border-color: var(--accent-primary);
+}
+
+.btn-secondary:active {
+  transform: scale(0.98);
+}
+
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-muted {
+  color: var(--text-muted);
+}
+
+.text-accent-link {
+  color: var(--accent-text);
+}
+
+.border-subtle {
+  border-color: var(--border-subtle);
+}
+
+.border-strong {
+  border-color: var(--border-strong);
+}
+
+.font-mono-meta {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Page & toast animations (GPU-composited only) */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes toastIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 260ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.animate-toast-in {
+  animation: toastIn 220ms cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.skeleton-shimmer {
+  background: linear-gradient(
+    90deg,
+    var(--bg-surface-elevated) 25%,
+    rgba(124, 108, 248, 0.08) 50%,
+    var(--bg-surface-elevated) 75%
+  );
+  background-size: 200% 100%;
+  animation: shimmer 1.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .animate-fade-up,
+  .animate-toast-in,
+  .skeleton-shimmer {
+    animation: none !important;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Clean custom scrollbar */
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 120, 137, 0.32);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 120, 137, 0.5);
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
